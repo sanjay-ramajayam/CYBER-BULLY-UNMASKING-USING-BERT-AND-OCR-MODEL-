@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Unmaking Cyberbullies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1DA1F2 0%, #0d8bd9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Animated particles */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .signup-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+        .signup-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 40px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.5);
+            transform: scale(1);
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        h2::before {
+            content: '✨';
+            font-size: 1.2em;
+        }
+        .input-field {
+            margin-bottom: 25px;
+        }
+        .input-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+        .input-field input,
+        .input-field select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            font-family: inherit;
+            appearance: none; /* removes default arrow */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px;
+        }
+        .input-field select:hover {
+            border-color: #1DA1F2;
+        }
+        .input-field input:focus,
+        .input-field select:focus {
+            outline: none;
+            border-color: #1DA1F2;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(29, 161, 242, 0.1);
+        }
+        .strength-meter {
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f5576c, #f093fb);
+            transition: width 0.3s ease;
+        }
+        .signup-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1DA1F2, #0d8bd9);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .signup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(29, 161, 242, 0.4);
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid #f0f0f0;
+        }
+        .login-link a {
+            color: #1DA1F2;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .login-link a:hover {
+            background: rgba(29, 161, 242, 0.1);
+        }
+        .terms {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 0.9em;
+        }
+        .terms a {
+            color: #1DA1F2;
+            text-decoration: none;
+        }
+        /* Search: "modern signup form UI design" */
+        /* Search: "registration form with glassmorphism" */
+        /* Search: "neon gradient button effects" */
+        /* Search: "password strength meter design" */
+        /* Search: "custom select dropdown styling" */
+    </style>
+</head>
+<body>
+
+<div class="signup-container">
+    <div class="signup-card">
+        <h2>Create Account</h2>
+
+        <form method="POST">
+            <div class="input-field">
+                <label>👤 Username</label>
+                <input type="text" name="username" placeholder="Choose a username" required>
+            </div>
+
+            <div class="input-field">
+                <label>🔒 Password</label>
+                <input type="password" name="password" placeholder="Create a password" id="password" required>
+                <div class="strength-meter">
+                    <div class="strength-fill" id="strength"></div>
+                </div>
+            </div>
+
+            <div class="input-field">
+                <label>🌐 Mother Tongue</label>
+                <select name="mother_tongue" required>
+                    <option value="" disabled selected>Select your mother tongue</option>
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="ta">Tamil</option>
+                    <option value="te">Telugu</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="kn">Kannada</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                </select>
+            </div>
+
+            <button type="submit" class="signup-btn">
+                ✨ Create Account
+            </button>
+
+            <div class="login-link">
+                <a href="/">Already have an account? Log in</a>
+            </div>
+
+            <div class="terms">
+                By signing up, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Password strength indicator
+    const password = document.getElementById('password');
+    const strength = document.getElementById('strength');
+    
+    password.addEventListener('input', function() {
+        const val = this.value;
+        let percentage = 0;
+        
+        if (val.length > 0) {
+            if (val.length < 6) percentage = 33;
+            else if (val.length < 10) percentage = 66;
+            else percentage = 100;
+            
+            // Check for complexity
+            if (val.match(/[A-Z]/) && val.match(/[0-9]/) && val.match(/[^A-Za-z0-9]/)) {
+                percentage = 100;
+            }
+        }
+        
+        strength.style.width = percentage + '%';
+    });
+</script>
+
+</body>
+</html>
